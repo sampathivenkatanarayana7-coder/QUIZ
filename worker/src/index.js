@@ -10,7 +10,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Set by Cloudflare Access after login. Defense in depth: Access should already block this.
+    // Static site files. Cloudflare Access (login) still protects the whole hostname.
+    if (!url.pathname.startsWith("/api/")) {
+      return env.ASSETS.fetch(request);
+    }
+
+    // Set by Cloudflare Access after login. Requests without it are rejected.
     const email = request.headers.get("Cf-Access-Authenticated-User-Email");
     if (!email) return json({ error: "unauthorized" }, 401);
 

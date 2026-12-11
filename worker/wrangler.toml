@@ -1,13 +1,18 @@
-# Name must match the Worker name in the Cloudflare dashboard (quiz.vns65071.workers.dev).
+# One Worker serves both the React site and the API.
 name = "quiz"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
-# Reachable at quiz.<your-subdomain>.workers.dev. Cloudflare Access should protect it (see README step 7).
+# Reachable at quiz.<your-subdomain>.workers.dev. Cloudflare Access should protect it (README step 7).
 workers_dev = true
 
-# Add this once you have a custom domain on Cloudflare. Then the site and API share one hostname.
-# routes = [{ pattern = "quiz.yourdomain.com/api/*", zone_name = "yourdomain.com" }]
+# React build output. Run `npm run build` in frontend/ before deploying.
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# Only /api/* runs Worker code. Everything else is served as static files.
+run_worker_first = ["/api/*"]
 
 # Runs every minute: one generation batch, plus a Render ping every 10 minutes.
 [triggers]
