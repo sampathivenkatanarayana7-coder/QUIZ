@@ -1,23 +1,25 @@
-name = "ecet-trig-api"
+# Name must match the Worker name in the Cloudflare dashboard (quiz.vns65071.workers.dev).
+name = "quiz"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
-# Only reachable through the custom route below, so Cloudflare Access always runs first.
-workers_dev = false
-routes = [
-  { pattern = "quiz.example.com/api/*", zone_name = "example.com" }
-]
+# Reachable at quiz.<your-subdomain>.workers.dev. Cloudflare Access should protect it (see README step 7).
+workers_dev = true
+
+# Add this once you have a custom domain on Cloudflare. Then the site and API share one hostname.
+# routes = [{ pattern = "quiz.yourdomain.com/api/*", zone_name = "yourdomain.com" }]
 
 # Runs every minute: one generation batch, plus a Render ping every 10 minutes.
 [triggers]
 crons = ["* * * * *"]
 
 [vars]
-FIREBASE_PROJECT_ID = "your-firebase-project-id"
-SEARXNG_URL = "https://searxng-xxxx.onrender.com"
+FIREBASE_PROJECT_ID = "my-app-e14cb"
+# Replace with your Render URL after deploying SearXNG (no trailing slash).
+SEARXNG_URL = "https://REPLACE-WITH-RENDER-URL.onrender.com"
 TARGET_QUESTIONS = "700"
 NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 GEMINI_MODEL = "gemini-3.8-flash"
 
-# Secrets (set with `npx wrangler secret put` or in the dashboard, never here):
+# Secrets (set in the dashboard or with `npx wrangler secret put`, never here):
 # NVIDIA_API_KEY, GEMINI_API_KEY, FIREBASE_SERVICE_ACCOUNT
