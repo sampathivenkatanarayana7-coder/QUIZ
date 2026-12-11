@@ -1,0 +1,23 @@
+name = "ecet-trig-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Only reachable through the custom route below, so Cloudflare Access always runs first.
+workers_dev = false
+routes = [
+  { pattern = "quiz.example.com/api/*", zone_name = "example.com" }
+]
+
+# Runs every minute: one generation batch, plus a Render ping every 10 minutes.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+FIREBASE_PROJECT_ID = "your-firebase-project-id"
+SEARXNG_URL = "https://searxng-xxxx.onrender.com"
+TARGET_QUESTIONS = "700"
+NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+GEMINI_MODEL = "gemini-3.8-flash"
+
+# Secrets (set with `npx wrangler secret put` or in the dashboard, never here):
+# NVIDIA_API_KEY, GEMINI_API_KEY, FIREBASE_SERVICE_ACCOUNT
