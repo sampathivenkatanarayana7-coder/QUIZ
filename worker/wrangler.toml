@@ -1,5 +1,5 @@
 # One Worker serves both the React site and the API.
-name = "quiz"
+name = "quiz718"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
